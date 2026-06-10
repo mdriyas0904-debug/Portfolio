@@ -1,0 +1,6 @@
+# robots.txt for Riyas Portfolio Website
+User-agent: *
+Allow: /
+
+# Sitemap URL
+Sitemap: https://riyas-portfolio.github.io/sitemap.xml

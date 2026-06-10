@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization -->
+    <title>Riyas | Professional Cyber Security Specialist & Web Developer Portfolio</title>
+    <meta name="description" content="Futuristic cyber security-themed personal portfolio of Riyas, BCA student at TBML College. Expert in Web Development, Software Engineering, Graphic Design, and Cyber Security. Explore terminal logs, threat analysis dashboard, and custom projects.">
+    <meta name="keywords" content="Riyas, BCA, TBML College, Web Developer, Graphic Designer, Cyber Security Enthusiast, Software Developer, Cyber Security Portfolio, Cyber Security Dashboard, Terminal Portfolio, Frontend Developer, Responsive Design, Security Analyst">
+    <meta name="author" content="Riyas">
+    <link rel="canonical" href="https://riyas-portfolio.github.io/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riyas-portfolio.github.io/">
+    <meta property="og:title" content="Riyas | Cyber Security Specialist & Web Developer Portfolio">
+    <meta property="og:description" content="Explore Riyas' futuristic cyber-themed portfolio. Showcasing software development, graphics designs, and network threat analysis dashboards.">
+    <meta property="og:image" content="https://riyas-portfolio.github.io/assets/images/og-cyber-portfolio.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://riyas-portfolio.github.io/">
+    <meta name="twitter:title" content="Riyas | Cyber Security Specialist & Web Developer Portfolio">
+    <meta name="twitter:description" content="Explore Riyas' futuristic cyber-themed portfolio. Showcasing software development, graphics designs, and network threat analysis dashboards.">
+    <meta name="twitter:image" content="https://riyas-portfolio.github.io/assets/images/og-cyber-portfolio.jpg">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Riyas",
+      "jobTitle": "Web Developer, Graphic Designer, Software Developer & Cyber Security Specialist",
+      "url": "https://riyas-portfolio.github.io/",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "TBML College",
+        "sameAs": "http://tbmlcollege.ddns.net/"
+      },
+      "knowsAbout": [
+        "Web Development",
+        "Cyber Security",
+        "Graphic Design",
+        "Software Development",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Bootstrap 5",
+        "jQuery",
+        "Network Security",
+        "Penetration Testing"
+      ],
+      "sameAs": [
+        "https://github.com/riyas-portfolio",
+        "https://linkedin.com/in/riyas-portfolio"
+      ]
+    }
+    </script>
+
+    <!-- Favicon (Inline SVG for instant load and zero dependencies) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 15L20 30v25c0 18.5 12.8 35.8 30 40 17.2-4.2 30-21.5 30-40V30L50 15z' fill='none' stroke='%2300ffcc' stroke-width='6'/%3E%3Cpath d='M43 40l-8 8 15 15 25-25-5-5-20 20z' fill='%2300bcff'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- CDNs: Bootstrap 5, FontAwesome 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Particle Canvas Background -->
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+    
+    <!-- Cyber Grid Overlay -->
+    <div class="cyber-grid-overlay" aria-hidden="true"></div>
+
+    <!-- Scanline Scan effect -->
+    <div class="scanlines-container" aria-hidden="true"></div>
+
+    <!-- Loading Preloader Screen -->
+    <div id="preloader" role="dialog" aria-modal="true" aria-label="Initializing Portfolio Core Systems">
+        <div class="preloader-terminal">
+            <div class="terminal-header">
+                <span class="terminal-title"><i class="fa-solid fa-terminal me-2"></i>DECRYPTING PROFILE...</span>
+                <div class="terminal-dots">
+                    <span class="dot-red"></span>
+                    <span class="dot-yellow"></span>
+                    <span class="dot-green"></span>
+                </div>
+            </div>
+            <div class="preloader-text" id="preloader-log"></div>
+            <div class="preloader-progress-bar">
+                <div class="preloader-progress" id="preloader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg cyber-navbar fixed-top" id="main-nav">
+            <div class="container">
+                <a class="navbar-brand" href="#hero" id="nav-brand-logo">
+                    <i class="fa-solid fa-shield-halved text-neon-green"></i> RIYAS<span>.SYS</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="toggler-icon-cyber"></span>
+                    <span class="toggler-icon-cyber"></span>
+                    <span class="toggler-icon-cyber"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#hero" id="link-hero">// HOME</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about" id="link-about">// ABOUT</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#skills" id="link-skills">// SKILLS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#services" id="link-services">// SERVICES</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#projects" id="link-projects">// PROJECTS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#dashboard" id="link-dashboard">// CONSOLE</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact" id="link-contact">// CONTACT</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="hero">
+            <div class="container">
+                <div class="row align-items-center min-vh-100 py-5">
+                    <div class="col-lg-7 hero-content text-start">
+                        <div class="hero-cyber-badge" id="hud-connection-badge">
+                            <span class="badge-ping"></span>
+                            <span>STATUS: SECURE_CHANNEL_ONLINE</span>
+                        </div>
+                        <h1 class="hero-title" id="hero-main-title">
+                            <span class="hero-title-first">HI, I'M</span><br>
+                            <span class="hero-title-last">RIYAS</span>
+                        </h1>
+                        <div class="hero-subtitle">
+                            <span class="text-neon-cyan">&gt; </span><span id="typed-text"></span><span class="text-neon-cyan">|</span>
+                        </div>
+                        <p class="hero-text">
+                            BCA student from TBML College specializing in building high-performance web applications, creative visual designs, and studying security systems to mitigate digital vulnerabilities.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn btn-cyber btn-cyber-primary" id="hero-btn-portfolio">View Portfolio</a>
+                            <a href="#contact" class="btn btn-cyber btn-cyber-secondary" id="hero-btn-contact">Contact Me</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-none d-lg-block">
+                        <div class="hero-visual-container">
+                            <div class="cyber-scanner-hud"></div>
+                            <div class="hud-inner"></div>
+                            <div class="hud-core">
+                                <!-- Secure Shield Graphic -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    <path d="M12 8v4"/>
+                                    <path d="M12 16h.01"/>
+                                </svg>
+                            </div>
+                            <div class="hud-elements-layer">
+                                <div class="hud-data-tag tag-1">SYS_INT: 100%</div>
+                                <div class="hud-data-tag tag-2">FW_ACTIVE: YES</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title" id="title-about">About Me</h2>
+                <div class="row align-items-center">
+                    <div class="col-lg-5 mb-5 mb-lg-0 text-center">
+                        <div class="about-img-container mx-auto">
+                            <div class="about-svg-placeholder">
+                                <span class="about-corner-decor decor-tl"></span>
+                                <span class="about-corner-decor decor-br"></span>
+                                <!-- Hacker Identity Concept Vector -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="120" height="120">
+                                    <circle cx="50" cy="35" r="18" fill="none" stroke="#00ffcc" stroke-width="4" />
+                                    <path d="M25 78c0-15 12-23 25-23s25 8 25 23" fill="none" stroke="#00ffcc" stroke-width="4" stroke-linecap="round" />
+                                    <path d="M10 25h12M10 50h8M10 75h15M90 25h-12M90 50h-8M90 75h-15" stroke="#00bcff" stroke-width="3" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="about-card" id="card-about-me">
+                            <h3 class="h4 mb-3 text-neon-cyan">&gt;_ DIGITAL IDENTITY PROFILE</h3>
+                            <p>
+                                I am currently pursuing my <strong>BCA (Bachelor of Computer Applications) at TBML College</strong>. Driven by a deep passion for technology and cybersecurity, I operate at the intersection of application development, graphics optimization, and security compliance.
+                            </p>
+                            <p>
+                                My journey combines web programming with creative asset styling. I am constantly expanding my knowledge in cyber security, studying networking concepts, and testing system security models to stay ahead in the rapidly evolving digital landscape.
+                            </p>
+                            
+                            <div class="about-details-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label">NAME:</span>
+                                    <span class="detail-val">Riyas</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">INSTITUTION:</span>
+                                    <span class="detail-val">TBML College</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">DEGREE:</span>
+                                    <span class="detail-val">BCA (Computer Applications)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">FOCUS:</span>
+                                    <span class="detail-val">Security & Development</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS SECTION -->
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-title" id="title-skills">Skills & Core Inventory</h2>
+                <div class="row g-4">
+                    <!-- HTML5 -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-html">
+                            <div class="skill-icon"><i class="fa-brands fa-html5"></i></div>
+                            <h3 class="skill-name">HTML5</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="95%"></div>
+                            </div>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                    </div>
+                    <!-- CSS3 -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-css">
+                            <div class="skill-icon"><i class="fa-brands fa-css3-alt"></i></div>
+                            <h3 class="skill-name">CSS3</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="90%"></div>
+                            </div>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                    </div>
+                    <!-- JavaScript -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-js">
+                            <div class="skill-icon"><i class="fa-brands fa-js"></i></div>
+                            <h3 class="skill-name">JavaScript</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="85%"></div>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                    </div>
+                    <!-- Bootstrap -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-bootstrap">
+                            <div class="skill-icon"><i class="fa-brands fa-bootstrap"></i></div>
+                            <h3 class="skill-name">Bootstrap 5</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="90%"></div>
+                            </div>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                    </div>
+                    <!-- jQuery -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-jquery">
+                            <div class="skill-icon"><i class="fa-solid fa-code-merge"></i></div>
+                            <h3 class="skill-name">jQuery</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="85%"></div>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                    </div>
+                    <!-- Responsive Design -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-responsive">
+                            <div class="skill-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                            <h3 class="skill-name">Responsive Design</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="95%"></div>
+                            </div>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                    </div>
+                    <!-- UI/UX Design -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-uiux">
+                            <div class="skill-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                            <h3 class="skill-name">UI/UX Design</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="80%"></div>
+                            </div>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                    </div>
+                    <!-- Graphic Design -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-graphic">
+                            <div class="skill-icon"><i class="fa-solid fa-palette"></i></div>
+                            <h3 class="skill-name">Graphic Design</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="85%"></div>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                    </div>
+                    <!-- Cyber Security -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-cyber">
+                            <div class="skill-icon"><i class="fa-solid fa-user-shield"></i></div>
+                            <h3 class="skill-name">Cyber Security</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="80%"></div>
+                            </div>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                    </div>
+                    <!-- Software Development -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-software">
+                            <div class="skill-icon"><i class="fa-solid fa-terminal"></i></div>
+                            <h3 class="skill-name">Software Dev</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="85%"></div>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                    </div>
+                    <!-- Git & GitHub -->
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="skill-card" id="skill-git">
+                            <div class="skill-icon"><i class="fa-brands fa-github"></i></div>
+                            <h3 class="skill-name">Git & GitHub</h3>
+                            <div class="skill-progress-container">
+                                <div class="skill-progress-bar" data-progress="90%"></div>
+                            </div>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SERVICES SECTION -->
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title" id="title-services">Services Portfolio</h2>
+                <div class="row g-4">
+                    <!-- Website Development -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="service-card" id="service-web-dev">
+                            <div class="service-icon-box"><i class="fa-solid fa-code"></i></div>
+                            <h3 class="service-title">Website Development</h3>
+                            <p class="service-text">Custom, high-performance web applications built from scratch using semantic HTML5, CSS3, and core JavaScript systems.</p>
+                        </div>
+                    </div>
+                    <!-- Responsive Web Design -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="service-card" id="service-responsive-design">
+                            <div class="service-icon-box"><i class="fa-solid fa-crop"></i></div>
+                            <h3 class="service-title">Responsive Web Design</h3>
+                            <p class="service-text">Fluid UI rendering on all devices (mobile, tablet, desktop) utilizing standard grids and flex layouts.</p>
+                        </div>
+                    </div>
+                    <!-- Graphic Design -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="service-card" id="service-graphic-design">
+                            <div class="service-icon-box"><i class="fa-solid fa-pen-nib"></i></div>
+                            <h3 class="service-title">Graphic Design</h3>
+                            <p class="service-text">Visual branding design, UI design kits, vector illustration, and custom assets optimized for fast loading speed.</p>
+                        </div>
+                    </div>
+                    <!-- Cyber Security Solutions -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="service-card" id="service-security">
+                            <div class="service-icon-box"><i class="fa-solid fa-user-lock"></i></div>
+                            <h3 class="service-title">Cyber Security Solutions</h3>
+                            <p class="service-text">Basic vulnerability assessments, secure hosting setups, encryption configurations, and threat auditing services.</p>
+                        </div>
+                    </div>
+                    <!-- Software Development -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="service-card" id="service-software-dev">
+                            <div class="service-icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+                            <h3 class="service-title">Software Development</h3>
+                            <p class="service-text">Creating lightweight utility software, terminal scripts, and custom desktop automation tools to streamline workflows.</p>
+                        </div>
+                    </div>
+                    <!-- Website Maintenance -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="service-card" id="service-maintenance">
+                            <div class="service-icon-box"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                            <h3 class="service-title">Website Maintenance</h3>
+                            <p class="service-text">Performance optimization updates, codebase cleanups, SSL renewals, vulnerability scanning, and layout adjustments.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROJECTS SECTION -->
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title" id="title-projects">Featured System Operations</h2>
+                <div class="row g-4">
+                    <!-- Project 1 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <article class="project-card" id="project-1">
+                            <div class="project-img-wrapper">
+                                <!-- Custom SVG Cyber Dashboard Image -->
+                                <svg class="project-svg-graphic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="100%" height="100%" fill="#060c16"/>
+                                    <circle cx="160" cy="90" r="50" fill="none" stroke="#00ffcc" stroke-width="2" stroke-dasharray="8,8"/>
+                                    <line x1="160" y1="10" x2="160" y2="170" stroke="rgba(0, 255, 204, 0.1)"/>
+                                    <line x1="10" y1="90" x2="310" y2="90" stroke="rgba(0, 255, 204, 0.1)"/>
+                                    <polygon points="160,50 190,110 130,110" fill="none" stroke="#00bcff" stroke-width="2"/>
+                                    <text x="20" y="30" fill="#00ffcc" font-family="monospace" font-size="12">SYS: ONLINE</text>
+                                    <text x="20" y="160" fill="#00bcff" font-family="monospace" font-size="10">LOC: 127.0.0.1</text>
+                                </svg>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="https://github.com/" target="_blank" rel="noopener" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+                                        <a href="#" class="project-link-btn" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title">Aegis Threat Portal</h3>
+                                <p class="project-desc">A responsive dashboard visualizing active intrusion attempts, port scans, and network data flow maps.</p>
+                                <div class="project-tech-list">
+                                    <span class="tech-badge">HTML5</span>
+                                    <span class="tech-badge">Bootstrap 5</span>
+                                    <span class="tech-badge">JS</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <article class="project-card" id="project-2">
+                            <div class="project-img-wrapper">
+                                <svg class="project-svg-graphic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="100%" height="100%" fill="#060c16"/>
+                                    <rect x="110" y="55" width="100" height="70" rx="5" fill="none" stroke="#00bcff" stroke-width="2"/>
+                                    <path d="M135 55V40c0-15 10-20 25-20s25 5 25 20v15" fill="none" stroke="#00ffcc" stroke-width="2"/>
+                                    <circle cx="160" cy="90" r="8" fill="#ff0055"/>
+                                    <text x="20" y="30" fill="#ff0055" font-family="monospace" font-size="12">KRYPTON_KEY</text>
+                                </svg>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="https://github.com/" target="_blank" rel="noopener" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+                                        <a href="#" class="project-link-btn" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title">Krypton Auth Core</h3>
+                                <p class="project-desc">Standard secure API endpoints demonstrating blockchain-based user verification templates.</p>
+                                <div class="project-tech-list">
+                                    <span class="tech-badge">JavaScript</span>
+                                    <span class="tech-badge">jQuery</span>
+                                    <span class="tech-badge">JSON</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- Project 3 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <article class="project-card" id="project-3">
+                            <div class="project-img-wrapper">
+                                <svg class="project-svg-graphic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="100%" height="100%" fill="#060c16"/>
+                                    <path d="M40 30h240v120H40z" fill="none" stroke="#00ffcc" stroke-width="2"/>
+                                    <path d="M40 50h240" stroke="#00ffcc" stroke-width="1"/>
+                                    <text x="50" y="44" fill="#00bcff" font-family="monospace" font-size="10">netscan_cli.py</text>
+                                    <text x="50" y="75" fill="#e2e8f0" font-family="monospace" font-size="9">$ python netscan.py --target 192.168.1.1</text>
+                                    <text x="50" y="95" fill="#00ffcc" font-family="monospace" font-size="9">[+] Port 80: OPEN (HTTP)</text>
+                                    <text x="50" y="115" fill="#00ffcc" font-family="monospace" font-size="9">[+] Port 443: OPEN (HTTPS)</text>
+                                </svg>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="https://github.com/" target="_blank" rel="noopener" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+                                        <a href="#" class="project-link-btn" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title">NetScan Port Auditor</h3>
+                                <p class="project-desc">A mock network analyzer client-side utility interface showing ports vulnerability assessment grids.</p>
+                                <div class="project-tech-list">
+                                    <span class="tech-badge">HTML5</span>
+                                    <span class="tech-badge">CSS3</span>
+                                    <span class="tech-badge">Vanilla JS</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- Project 4 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <article class="project-card" id="project-4">
+                            <div class="project-img-wrapper">
+                                <svg class="project-svg-graphic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="100%" height="100%" fill="#060c16"/>
+                                    <circle cx="160" cy="90" r="40" fill="none" stroke="#00bcff" stroke-width="2"/>
+                                    <path d="M140 90h40M160 70v40" stroke="#00ffcc" stroke-width="3"/>
+                                    <path d="M60 140l50-50 40 30 110-80" fill="none" stroke="#00ffcc" stroke-width="2"/>
+                                </svg>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="https://github.com/" target="_blank" rel="noopener" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+                                        <a href="#" class="project-link-btn" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title">DecentraStore Client</h3>
+                                <p class="project-desc">Premium responsive e-commerce front-end incorporating cyber styled security payment layouts.</p>
+                                <div class="project-tech-list">
+                                    <span class="tech-badge">Bootstrap 5</span>
+                                    <span class="tech-badge">jQuery</span>
+                                    <span class="tech-badge">CSS3</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- Project 5 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <article class="project-card" id="project-5">
+                            <div class="project-img-wrapper">
+                                <svg class="project-svg-graphic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="100%" height="100%" fill="#060c16"/>
+                                    <rect x="50" y="40" width="220" height="100" rx="3" fill="none" stroke="rgba(0, 255, 204, 0.3)" stroke-width="1"/>
+                                    <path d="M120 70c0-10 20-20 40-20s40 10 40 20-20 30-40 30-40-20-40-30z" fill="none" stroke="#00ffcc" stroke-width="2"/>
+                                    <circle cx="160" cy="70" r="10" fill="#00ffcc"/>
+                                    <text x="110" y="125" fill="#00bcff" font-family="sans-serif" font-size="10" font-weight="bold">APEX VECTOR LABS</text>
+                                </svg>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="https://github.com/" target="_blank" rel="noopener" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+                                        <a href="#" class="project-link-btn" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title">Apex Vector UI Kit</h3>
+                                <p class="project-desc">A premium library of futuristic HTML UI cards, input panels, and neon glowing button designs.</p>
+                                <div class="project-tech-list">
+                                    <span class="tech-badge">HTML5</span>
+                                    <span class="tech-badge">CSS3 Variables</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- Project 6 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <article class="project-card" id="project-6">
+                            <div class="project-img-wrapper">
+                                <svg class="project-svg-graphic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="100%" height="100%" fill="#060c16"/>
+                                    <circle cx="160" cy="90" r="35" fill="none" stroke="#00bcff" stroke-width="2"/>
+                                    <circle cx="160" cy="90" r="15" fill="none" stroke="#00ffcc" stroke-width="2"/>
+                                    <path d="M160 30v25M160 125v25M100 90h25M225 90h25" stroke="rgba(0, 188, 255, 0.4)" stroke-width="1.5"/>
+                                </svg>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="https://github.com/" target="_blank" rel="noopener" class="project-link-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+                                        <a href="#" class="project-link-btn" aria-label="Live Demo"><i class="fa-solid fa-up-right-from-square"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title">Core Engine Auto</h3>
+                                <p class="project-desc">Automated maintenance script dashboards displaying RAM schedules, logs backups, and SSL refreshes.</p>
+                                <div class="project-tech-list">
+                                    <span class="tech-badge">JavaScript</span>
+                                    <span class="tech-badge">JSON API</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CYBER SECURITY DASHBOARD -->
+        <section id="dashboard">
+            <div class="container">
+                <h2 class="section-title" id="title-dashboard">System Security Control</h2>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-7">
+                        <!-- Simulated Security Terminal Console -->
+                        <div class="dashboard-terminal">
+                            <div class="terminal-bar">
+                                <span class="terminal-title">
+                                    <span class="terminal-glow-dot"></span>
+                                    SECURE LOG MONITOR - RIYAS.SYS (127.0.0.1)
+                                </span>
+                                <span class="text-neon-cyan font-monospace" style="font-size:0.75rem;">ONLINE</span>
+                            </div>
+                            <div class="terminal-body" id="terminal-logs-screen" aria-live="polite">
+                                <!-- Log rows will be appended by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <!-- Live threat radar sweep or circuit visualization -->
+                        <div class="threat-map-container">
+                            <div class="threat-canvas-title">
+                                <i class="fa-solid fa-radar me-2"></i>THREAT ASSESSMENT SCANNER
+                            </div>
+                            <canvas id="threat-canvas" aria-label="Graphical threat node map"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animated stats counters -->
+                <div class="row g-4">
+                    <!-- Security Monitoring -->
+                    <div class="col-lg-3 col-md-6 col-12">
+                        <div class="counter-box" id="metric-monitoring">
+                            <div class="counter-icon"><i class="fa-solid fa-desktop"></i></div>
+                            <div class="counter-number" data-target="99" id="count-monitoring">0%</div>
+                            <div class="counter-label">Security Monitoring</div>
+                        </div>
+                    </div>
+                    <!-- Threat Analysis -->
+                    <div class="col-lg-3 col-md-6 col-12">
+                        <div class="counter-box" id="metric-threat">
+                            <div class="counter-icon"><i class="fa-solid fa-spider"></i></div>
+                            <div class="counter-number" data-target="1042" id="count-threats">0</div>
+                            <div class="counter-label">Threats Audited</div>
+                        </div>
+                    </div>
+                    <!-- Network Security -->
+                    <div class="col-lg-3 col-md-6 col-12">
+                        <div class="counter-box" id="metric-network">
+                            <div class="counter-icon"><i class="fa-solid fa-network-wired"></i></div>
+                            <div class="counter-number" data-target="100" id="count-network">0%</div>
+                            <div class="counter-label">Network Crypts</div>
+                        </div>
+                    </div>
+                    <!-- Vulnerability Assessment -->
+                    <div class="col-lg-3 col-md-6 col-12">
+                        <div class="counter-box" id="metric-vuln">
+                            <div class="counter-icon"><i class="fa-solid fa-bug-slash"></i></div>
+                            <div class="counter-number" data-target="0" id="count-vuln">12</div>
+                            <div class="counter-label">Active Exploits</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title" id="title-contact">Establish Connection</h2>
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <div class="contact-info-card">
+                            <h3 class="h4 mb-4 text-neon-cyan" font-family="var(--font-cyber)">&gt;_ DIRECT NODES</h3>
+                            
+                            <div class="contact-info-list">
+                                <div class="contact-info-item">
+                                    <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+                                    <div class="contact-info-text">
+                                        <h4>SECURE EMAIL</h4>
+                                        <p><a href="mailto:riyas@example.com">riyas@example.com</a></p>
+                                    </div>
+                                </div>
+                                <div class="contact-info-item">
+                                    <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+                                    <div class="contact-info-text">
+                                        <h4>ENCRYPTED LINE</h4>
+                                        <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                                    </div>
+                                </div>
+                                <div class="contact-info-item">
+                                    <div class="contact-info-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                                    <div class="contact-info-text">
+                                        <h4>GRID POSITION</h4>
+                                        <p>TBML College, Tamil Nadu, India</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="h5 mb-3 text-neon-green">// NET HANDLES</h3>
+                            <div class="social-links">
+                                <a href="https://github.com/" target="_blank" rel="noopener" class="social-icon" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="https://twitter.com/" target="_blank" rel="noopener" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                                <a href="https://discord.com/" target="_blank" rel="noopener" class="social-icon" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="contact-wrapper">
+                            <div class="form-success-alert" id="contact-success-msg" role="alert">
+                                [SUCCESS] Transmission Encrypted and Sent Successfully! Handshake established.
+                            </div>
+                            <form id="cyber-contact-form" class="cyber-form" novalidate>
+                                <div class="form-group">
+                                    <label for="user-name">NAME // IDENTIFIER</label>
+                                    <input type="text" id="user-name" class="form-control" placeholder="Enter your identity" required>
+                                    <span class="validation-message" id="error-name">[ERROR] A valid identity is required.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-email">EMAIL // ROUTING POINT</label>
+                                    <input type="email" id="user-email" class="form-control" placeholder="username@domain.com" required>
+                                    <span class="validation-message" id="error-email">[ERROR] Valid routing routing format required.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="msg-subject">SUBJECT // OPERATION HEADER</label>
+                                    <input type="text" id="msg-subject" class="form-control" placeholder="Enter packet subject" required>
+                                    <span class="validation-message" id="error-subject">[ERROR] Subject header cannot be empty.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-message">MESSAGE // PAYLOAD CONTENT</label>
+                                    <textarea id="user-message" class="form-control" placeholder="Compose your payload contents..." required></textarea>
+                                    <span class="validation-message" id="error-message">[ERROR] Payload block cannot be blank.</span>
+                                </div>
+                                <button type="submit" class="btn btn-cyber btn-cyber-primary" id="btn-submit-packet">Transmit Packet</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer class="cyber-footer">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-6 text-center text-md-start">
+                    <div class="footer-logo">RIYAS<span>.SYS</span></div>
+                    <p class="text-muted" style="font-size: 0.9rem; max-width: 380px; margin: 0 auto 0 0;">
+                        Building secure digital bridges, optimizing system assets, and testing application integrity. Registered BCA core developer at TBML College.
+                    </p>
+                </div>
+                <div class="col-md-3 text-center text-md-start">
+                    <h3 class="h6 text-neon-cyan mb-3 font-monospace">// QUICK LINKS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About Core</a></li>
+                        <li><a href="#skills">Inventory</a></li>
+                        <li><a href="#projects">Operations</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 text-center text-md-start">
+                    <h3 class="h6 text-neon-green mb-3 font-monospace">// SYSTEM PORTS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#dashboard">Dashboard Console</a></li>
+                        <li><a href="#contact">Transmit Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <div class="footer-copyright">
+                        &copy; 2026 RIYAS. SYS CORE INFRASTRUCTURE. ALL RIGHTS SECURED.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="btn-back-to-top" aria-label="Scroll to top of page">
+        <i class="fa-solid fa-arrow-up-long"></i>
+    </button>
+
+    <!-- JS CDN: Bootstrap bundle JS, jQuery, Custom Script -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6Rz5YNM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
